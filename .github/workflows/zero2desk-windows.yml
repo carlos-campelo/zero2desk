@@ -308,7 +308,9 @@ jobs:
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          # zero2desk: o executável interno já leva o nome do app (pasta de extração e processo "zero2desk")
+          mv ../../rustdesk/rustdesk.exe ../../rustdesk/zero2desk.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/zero2desk.exe
           popd
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/zero2desk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
