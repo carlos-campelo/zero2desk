@@ -2586,7 +2586,6 @@ class _AboutState extends State<_About> {
         'myId': myId
       };
     }(), hasData: (data) {
-      final license = data['license'].toString();
       final version = data['version'].toString();
       final buildDate = data['buildDate'].toString();
       final fingerprint = data['fingerprint'].toString();
@@ -2615,49 +2614,41 @@ class _AboutState extends State<_About> {
               SelectionArea(
                   child: Text('${translate('ID')}: $myId')
                       .marginSymmetric(vertical: 4.0)),
+              // zero2desk (06/12/2026): site da Zero2 no lugar do site do RustDesk; o quadro do
+              // copyright virou só o aviso que a licença AGPL-3.0 exige (autoria, sem garantia e
+              // onde ler a licença e o código-fonte), em letra pequena.
               InkWell(
                   onTap: () {
-                    launchUrlString('https://rustdesk.com/privacy.html');
+                    launchUrlString('https://zero2solucoes.com.br/#desk');
                   },
                   child: Text(
-                    translate('Privacy Statement'),
-                    style: linkStyle,
-                  ).marginSymmetric(vertical: 4.0)),
-              InkWell(
-                  onTap: () {
-                    launchUrlString('https://rustdesk.com');
-                  },
-                  child: Text(
-                    translate('Website'),
+                    'zero2solucoes.com.br',
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
               Container(
-                decoration: const BoxDecoration(color: Color(0xFF2c8cff)),
+                decoration: BoxDecoration(
+                    color: const Color(0xFF1458E8),
+                    borderRadius: BorderRadius.circular(8)),
                 padding:
-                    const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
-                child: SelectionArea(
-                    child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Copyright © ${DateTime.now().toString().substring(0, 4)} Purslane Tech Pte. Ltd.\n$license',
-                            style: const TextStyle(color: Colors.white),
-                          ),
-                          Text(
-                            translate('Slogan_tip'),
-                            style: TextStyle(
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white),
-                          )
-                        ],
-                      ),
+                    const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+                child: const Text(
+                  'Zero2 Soluções · Suporte remoto',
+                  style: TextStyle(
+                      fontWeight: FontWeight.w700, color: Colors.white),
+                ),
+              ).marginSymmetric(vertical: 8.0),
+              InkWell(
+                  onTap: () {
+                    launchUrlString(
+                        'https://github.com/carlos-campelo/zero2desk');
+                  },
+                  child: Opacity(
+                    opacity: 0.6,
+                    child: Text(
+                      'Baseado no RustDesk, © Purslane Tech Pte. Ltd. Software livre sob a licença AGPL-3.0, sem garantia. Licença e código-fonte: github.com/carlos-campelo/zero2desk',
+                      style: const TextStyle(fontSize: 11),
                     ),
-                  ],
-                )),
-              ).marginSymmetric(vertical: 4.0)
+                  )).marginSymmetric(vertical: 4.0),
             ],
           ).marginOnly(left: _kContentHMargin)
         ]),
